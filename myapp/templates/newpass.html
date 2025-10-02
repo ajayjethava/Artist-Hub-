@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ArtistHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+        }
+        .auth-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        .auth-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .auth-body {
+            padding: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn-auth {
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-auth:hover {
+            background: #e25c0e;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+     <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Artist<span>Hub</span></h1>
+                </div>
+                
+                {% comment %} <div class="auth-buttons">
+                    <a href="login.html" class="btn btn-outline active">Login</a>
+                    <a href="register.html" class="btn btn-primary">Register</a>
+                </div> {% endcomment %}
+            </div>
+        </div>
+    </header> 
+
+    {% if msg %}
+        <div class="alert alert-danger " role="alert" style="color: red; font-size: 20px; font-weight: bolder; text-align: center;">
+            {{msg}}
+
+        </div>
+    {% endif %}
+
+
+    <!-- Login Section -->
+    <section class="auth-page">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Login to Your Account</h2>
+                <p>Welcome back to ArtistHub</p>
+            </div>
+            <div class="auth-body">
+                
+                <form action="{% url 'newpass' %}"  method="post">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your New password" name = "npassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Confirm Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" name = "cpassword" required>
+                    </div>
+
+                  
+                    <button type="submit" class="btn-auth">Update Password</button>
+                </form>  
+                
+            </div>
+        </div>
+    </section>
+
+    
+
+    <script src="js/script.js"></script>
+</body>
+</html>

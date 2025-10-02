@@ -1,0 +1,219 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Feedback - ArtistHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Artist<span>Hub</span></h1>
+                </div>
+                <nav>
+                  <ul>
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'artist_category' %}">Categories</a></li>
+                        <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                        <li><a href="{% url 'upload' %}">Upload</a></li>
+                        <li><a href="{% url 'artist_booking' %}">Booking</a></li>
+                        <li><a href="{% url 'afeedback' %}">Feedback</a></li>
+                    </ul>
+                </nav>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Feedback Section -->
+    <section class="feedback-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Feedback</h2>
+                <p>See what people are saying about artists on our platform</p>
+            </div>
+            <div class="feedback-container">
+                {% for fb in feed %}
+                <div class="feedback-card">
+                    <div class="feedback-header">
+                        <div class="user-avatar">
+                            <img src="{{fb.user.profile.url}}" alt="User">
+                        </div>
+                        <div>
+                            <h4>{{fb.user.name}}</h4>
+
+                               {% comment %} {% if fb.artist_obj %}
+                                <p style="font-size: 14px; color: gray;">
+                                    For Artist: {{ fb.artist_obj.name }}
+                                </p>
+                                {% endif %} {% endcomment %}
+
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>{{fb.comment}}</p>
+                    <div style="margin-top: 15px; font-style: italic; color: #666;">
+                        <p>Artwork: <a href="#">{{fb.fselection}}</a></p>
+                        <p>Art Lover: <a href="#">{{fb.artist_obj.name}}</a></p>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                
+            
+                {% comment %} <div class="feedback-card">
+                    <div class="feedback-header">
+                        <div class="user-avatar">
+                            <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="User">
+                        </div>
+                        <div>
+                            <h4>Amanda Smith</h4>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>"The digital art workshop was incredibly informative. The instructor was knowledgeable and provided individual attention to all participants. Highly recommend!"</p>
+                    <div style="margin-top: 15px; font-style: italic; color: #666;">
+                        <p>Service: <a href="#">Digital Art Workshop</a></p>
+                        <p>Artist: <a href="#">Zoe Martinez</a></p>
+                    </div>
+                </div>
+            </div> {% endcomment %}
+            
+            <!-- Pagination -->
+            
+        </div>
+    </section>
+
+    <!-- Leave Feedback Section -->
+    <section class="upload-section" style="background: var(--light);">
+        <form action="{% url 'afeedback' %}" method="post">
+            {% csrf_token %}
+        <div class="container">
+            <div class="section-title">
+                <h2>Leave Your Feedback</h2>
+                <p>Share your experience with our community</p>
+            </div>
+            <div class="upload-container">
+                <div class="upload-form">
+                    <div class="form-group">
+                        <label for="feedbackArtist">Art Lover/Client *</label>
+                        <select id="feedbackArtist" required name="fselection">
+                            <option value="">Select artist or artwork</option>
+                             {%for art in customers %}
+                             <option value="{{ art.id }}">{{ art.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackRating">Rating *</label>
+                        <div class="rating" style="font-size: 24px; cursor: pointer;">
+                            <i class="far fa-star" data-rating="1"></i>
+                            <i class="far fa-star" data-rating="2"></i>
+                            <i class="far fa-star" data-rating="3"></i>
+                            <i class="far fa-star" data-rating="4"></i>
+                            <i class="far fa-star" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackTitle">Review Title *</label>
+                        <input type="text" id="feedbackTitle" placeholder="Enter a title for your review" required name="ftitle">
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackComment">Your Review *</label>
+                        <textarea id="feedbackComment" placeholder="Share details of your experience" rows="5" required name="comment"></textarea>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Submit Review</button>
+                </div>
+            </div>
+        </div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ArtistHub</h3>
+                    <p>Connecting artists and art enthusiasts from around the world. Discover, create, and be inspired.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                       <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'artist_category' %}">Categories</a></li>
+                        <li><a href="{% url 'gallery' %}">Gallery</a></li>
+                        <li><a href="{% url 'upload' %}">Upload</a></li>
+                        <li><a href="{% url 'artist_booking' %}">Booking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Art Events</a></li>
+                        <li><a href="#">Supplies Guide</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on new features, artists, and exclusive content.</p>
+                    
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ArtistHub. All rights reserved. Designed with ❤️ for the global art community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Star rating functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.rating i');
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-rating') <= rating) {
+                            s.classList.remove('far');
+                            s.classList.add('fas');
+                        } else {
+                            s.classList.remove('fas');
+                            s.classList.add('far');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

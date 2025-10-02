@@ -1,0 +1,215 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Categories - ArtistHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Artist<span>Hub</span></h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="{% url 'cindex' %}">Home</a></li>
+                        <li><a href="{% url 'categories' %}">Categories</a></li>
+                        <li><a href="{% url 'cgallery' %}">Gallery</a></li>
+                        <li><a href="{% url 'customer_booking' %}">Booking</a></li>
+                        <li><a href="{% url 'feedback' %}">Feedback</a></li>
+                    </ul>
+                </nav>
+               
+            </div>
+        </div>
+    </header>
+
+    <!-- Categories Page Content -->
+    <section class="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>All Art Categories</h2>
+                <p>Browse through our extensive collection of art categories to find what inspires you</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Painting</h3>
+                        <p>Oil, acrylic, watercolor and more</p>
+                        <a href="{% url 'categories' %}?category=Painting" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Photography</h3>
+                        <p>Portrait, landscape, wildlife and more</p>
+                        <a href="{% url 'categories' %}?category=Photography" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-vector-square"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Digital Art</h3>
+                        <p>3D modeling, vector art, and more</p>
+                        <a href="{% url 'categories' %}?category=Digital Art" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Sculpture</h3>
+                        <p>Clay, stone, metal and more</p>
+                        <a href="{% url 'categories' %}?category=Sculpture" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Drawing</h3>
+                        <p>Pencil, charcoal, ink and more</p>
+                        <a href="{% url 'categories' %}?category=Drawing" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Textile Art</h3>
+                        <p>Weaving, embroidery, and more</p>
+                        <a href="{% url 'categories' %}?category=Textile Art" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Jewelry</h3>
+                        <p>Handcrafted jewelry designs</p>
+                        <a href="{% url 'categories' %}?category=Jewelry" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Architectural</h3>
+                        <p>Designs and models</p>
+                        <a href="{% url 'categories' %}?category=Architectural" class="btn btn-outline" style="margin-top: 10px;">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Artists Section -->
+    <section class="features" style="background: var(--light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Artists</h2>
+                <p>Discover talented artists from each category</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" alt="Portrait Artist">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Portrait Specialists</h3>
+                        <p>Artists specializing in capturing the human essence</p>
+                        <a href="{% url 'categories' %}?category=Painting" class="btn btn-primary" style="margin-top: 15px;">View Artists</a>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1458&q=80" alt="Sculpture Artist">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Sculpture Masters</h3>
+                        <p>Artists creating three-dimensional wonders</p>
+                        <a href="{% url 'categories' %}?category=Sculpture" class="btn btn-primary" style="margin-top: 15px;">View Artists</a>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img">
+                        <img src="https://images.unsplash.com/photo-1460661419208-f4094d2cbfb5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Digital Artist">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Digital Creators</h3>
+                        <p>Artists pushing boundaries with technology</p>
+                        <a href="{% url 'categories' %}?category=Digital Art" class="btn btn-primary" style="margin-top: 15px;">View Artists</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ArtistHub</h3>
+                    <p>Connecting artists and art enthusiasts from around the world. Discover, create, and be inspired.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'cindex' %}">Home</a></li>
+                        <li><a href="{% url 'categories' %}">Categories</a></li>
+                        <li><a href="{% url 'cgallery' %}">Gallery</a></li>
+                        <li><a href="{% url 'customer_booking' %}">Booking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Art Events</a></li>
+                        <li><a href="#">Supplies Guide</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates on new features, artists, and exclusive content.</p>
+                   
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 ArtistHub. All rights reserved. Designed with ❤️ for the global art community.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
